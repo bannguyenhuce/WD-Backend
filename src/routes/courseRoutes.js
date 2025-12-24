@@ -8,7 +8,7 @@ const { protect } = require('../middleware/authMiddleware');
 // Định nghĩa các đường dẫn
 // Gọn gàng hơn nhiều so với viết trong server.js
 
-router.get('/', courseController.getAllCourses);
+router.get('/', protect, courseController.getAllCourses);
 router.post('/', protect,courseController.createCourse);
 
 router.get('/:id', courseController.getCourseById);
